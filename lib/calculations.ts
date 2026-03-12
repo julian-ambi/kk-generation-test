@@ -51,8 +51,8 @@ export function calculateRoomStats(data: FloorPlanData): RoomStats[] {
     const doorEdgeLengthM = pxToM(doorEdgePx);
 
     const wallAreaM2 =
-      wallEdgeLengthM * CEILING_HEIGHT +
-      doorEdgeLengthM * (CEILING_HEIGHT - DOOR_HEIGHT);
+      wallEdgeLengthM * CEILING_HEIGHT -
+      doorEdgeLengthM * DOOR_HEIGHT;
 
     return {
       contour: room,

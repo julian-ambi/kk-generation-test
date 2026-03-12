@@ -20,7 +20,7 @@ function FormulaCell({ stat }: { stat: RoomStats }) {
   const wallPart = `${t.formulaWall}${fmt(stat.wallEdgeLengthM)}m × 2.4`;
   const doorPart =
     stat.doorEdgeLengthM > 0.01
-      ? ` + ${t.formulaDoor}${fmt(stat.doorEdgeLengthM)}m × 0.4`
+      ? ` − ${t.formulaDoor}${fmt(stat.doorEdgeLengthM)}m × 2.0`
       : "";
   return (
     <span className="text-xs text-slate-500 font-mono whitespace-nowrap">
