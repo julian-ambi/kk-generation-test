@@ -26,9 +26,17 @@ pnpm lint       # ESLint 実行
 
 ## 技術スタック
 
-- **Next.js 15** (App Router)
+- **Next.js 16** (App Router)
 - **TypeScript**
 - **Tailwind CSS v4** (PostCSS 経由)
+
+## 言語切り替え（i18n）
+
+画面右上のトグルボタンで **日本語 / English** を切り替えられる。
+
+- `lib/translations.ts` — 全 UI 文字列の翻訳定義（`ja` / `en`）
+- `lib/i18n-context.tsx` — `I18nProvider` と `useTranslation()` フック
+- `document.documentElement.lang` はロケール変更に追従して自動更新される
 
 ## 入力データ形式
 
@@ -118,4 +126,6 @@ lib/
   types.ts            型定義
   geometry.ts         collinearOverlap（辺の重複計算）
   calculations.ts     面積・壁面積の算出ロジック
+  translations.ts     UI 文字列の翻訳定義（ja / en）
+  i18n-context.tsx    I18nProvider と useTranslation フック
 ```
