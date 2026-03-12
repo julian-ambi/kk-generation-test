@@ -36,7 +36,6 @@ pnpm lint       # ESLint 実行
 
 - `lib/translations.ts` — 全 UI 文字列の翻訳定義（`ja` / `en`）
 - `lib/i18n-context.tsx` — `I18nProvider` と `useTranslation()` フック
-- `document.documentElement.lang` はロケール変更に追従して自動更新される
 
 ## 入力データ形式
 
@@ -75,11 +74,11 @@ JSON 内の座標はピクセル単位。物理寸法への変換係数は仕様
 
 ### 壁面積の算出
 
-壁面積は「各部屋の辺に隣接する壁・ドアの長さ」に天井高を掛けて求める。
-ドア開口部は高さ 2.0 m を差し引いた残り (0.4 m) のみ壁として計上する。
+壁面積は「各部屋の辺に隣接する壁・ドアの長さ」から算出する。
+壁辺に天井高を掛け、ドア開口部の面積（ドア辺 × ドア高）を差し引く。
 
 ```
-壁面積 = Σ(壁隣接辺) × 2.4m + Σ(ドア隣接辺) × (2.4 - 2.0)m
+壁面積 = Σ(壁隣接辺) × 2.4m − Σ(ドア隣接辺) × 2.0m
 ```
 
 定数:
@@ -128,4 +127,5 @@ lib/
   calculations.ts     面積・壁面積の算出ロジック
   translations.ts     UI 文字列の翻訳定義（ja / en）
   i18n-context.tsx    I18nProvider と useTranslation フック
+  colors.ts           壁・ドア・選択状態の共有カラー定数
 ```
