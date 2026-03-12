@@ -81,7 +81,7 @@ export default function Home() {
           </div>
 
           {/* Right: results table */}
-          <div className="w-[620px] flex-shrink-0 border-l border-slate-200 bg-white flex flex-col overflow-hidden">
+          <div className="flex-shrink-0 border-l border-slate-200 bg-white flex flex-col overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-200 flex-shrink-0">
               <h2 className="font-semibold text-slate-800 text-sm">
                 部屋別 面積一覧

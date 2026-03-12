@@ -54,7 +54,7 @@ export default function RoomTable({ stats, selectedId, onSelect }: Props) {
 
       {/* Scrollable table */}
       <div className="flex-1 overflow-auto">
-        <table className="w-full text-sm border-collapse">
+        <table className="w-auto text-sm border-collapse">
           <thead className="sticky top-0 bg-slate-100 z-10">
             <tr>
               <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap border-b border-slate-200">
@@ -90,7 +90,7 @@ export default function RoomTable({ stats, selectedId, onSelect }: Props) {
                     }
                   `}
                 >
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <span
                         className="inline-block w-3 h-3 rounded-sm flex-shrink-0"
@@ -101,13 +101,13 @@ export default function RoomTable({ stats, selectedId, onSelect }: Props) {
                       </span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-slate-700">
+                  <td className="px-4 py-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
                     {fmt(stat.floorAreaM2)}
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-slate-700">
+                  <td className="px-4 py-3 text-right tabular-nums text-slate-700 whitespace-nowrap">
                     {fmt(stat.perimeterM)}
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums font-semibold text-slate-800">
+                  <td className="px-4 py-3 text-right tabular-nums font-semibold text-slate-800 whitespace-nowrap">
                     {fmt(stat.wallAreaM2)}
                   </td>
                   <td className="px-4 py-3">
