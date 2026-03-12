@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { RoomStats } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n-context";
+import { COLORS } from "@/lib/colors";
 
 interface Props {
   stats: RoomStats[];
@@ -42,11 +43,11 @@ export default function RoomTable({ stats, selectedId, onSelect }: Props) {
     <div className="flex flex-col h-full">
       <div className="flex gap-4 px-4 py-2 border-b border-slate-200 text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-4 h-1 rounded" style={{ backgroundColor: "#FF6B6B" }} />
+          <span className="inline-block w-4 h-1 rounded" style={{ backgroundColor: COLORS.wall }} />
           {t.legendWall}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-4 h-1 rounded" style={{ backgroundColor: "#4ECDC4" }} />
+          <span className="inline-block w-4 h-1 rounded" style={{ backgroundColor: COLORS.door }} />
           {t.legendDoor}
         </span>
         <span className="flex items-center gap-1.5 ml-auto">
@@ -98,7 +99,7 @@ export default function RoomTable({ stats, selectedId, onSelect }: Props) {
                         style={{ backgroundColor: stat.contour.color }}
                       />
                       <span className="font-medium text-slate-800">
-                        {stat.contour.room_name}
+                        {stat.contour.room_name ?? ""}
                       </span>
                     </div>
                   </td>

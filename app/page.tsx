@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import FileUpload from "@/components/FileUpload";
 import FloorPlanViewer from "@/components/FloorPlanViewer";
 import RoomTable from "@/components/RoomTable";
@@ -12,10 +12,6 @@ export default function Home() {
   const [data, setData] = useState<FloorPlanData | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const { locale, t, setLocale } = useTranslation();
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
 
   const stats = useMemo(() => (data ? calculateRoomStats(data) : []), [data]);
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useCallback, useMemo } from "react";
 import { Contour, FloorPlanData } from "@/lib/types";
 import { getDoors, getRooms, getWalls } from "@/lib/calculations";
+import { COLORS } from "@/lib/colors";
 
 interface Props {
   data: FloorPlanData;
@@ -77,18 +78,11 @@ export default function FloorPlanViewer({ data, selectedId, onSelect }: Props) {
           ctx.lineTo(p.cx, p.cy);
         }
         ctx.closePath();
-
         ctx.fillStyle = hexToRgba(room.color, isSelected ? 0.55 : 0.3);
         ctx.fill();
-
-        if (isSelected) {
-          ctx.strokeStyle = room.color;
-          ctx.lineWidth = 3;
-          ctx.stroke();
-        }
       }
 
-      ctx.strokeStyle = "#FF6B6B";
+      ctx.strokeStyle = COLORS.wall;
       ctx.lineWidth = 2;
       for (const wall of walls) {
         if (wall.vertices.length < 2) continue;
@@ -102,7 +96,7 @@ export default function FloorPlanViewer({ data, selectedId, onSelect }: Props) {
         ctx.stroke();
       }
 
-      ctx.strokeStyle = "#4ECDC4";
+      ctx.strokeStyle = COLORS.door;
       ctx.lineWidth = 2.5;
       for (const door of doors) {
         if (door.vertices.length < 2) continue;
@@ -113,6 +107,21 @@ export default function FloorPlanViewer({ data, selectedId, onSelect }: Props) {
           const p = toCanvas(door.vertices[i].x, door.vertices[i].y);
           ctx.lineTo(p.cx, p.cy);
         }
+        ctx.stroke();
+      }
+
+      const selected = rooms.find((r) => r.id === selectedId);
+      if (selected) {
+        ctx.beginPath();
+        const first = toCanvas(selected.vertices[0].x, selected.vertices[0].y);
+        ctx.moveTo(first.cx, first.cy);
+        for (let i = 1; i < selected.vertices.length; i++) {
+          const p = toCanvas(selected.vertices[i].x, selected.vertices[i].y);
+          ctx.lineTo(p.cx, p.cy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = COLORS.selection;
+        ctx.lineWidth = 3;
         ctx.stroke();
       }
 

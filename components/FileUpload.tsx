@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { FloorPlanData } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n-context";
+import { TranslationKeys } from "@/lib/translations";
 
 interface Props {
   onLoad: (data: FloorPlanData) => void;
@@ -10,15 +11,15 @@ interface Props {
 
 export default function FileUpload({ onLoad }: Props) {
   const [dragging, setDragging] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<TranslationKeys | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation();
 
   const processFile = useCallback(
     (file: File) => {
-      setError(null);
+      setErrorKey(null);
       if (!file.name.endsWith(".json") && file.type !== "application/json") {
-        setError(t.errorNotJson);
+        setErrorKey("errorNotJson");
         return;
       }
       const reader = new FileReader();
@@ -26,17 +27,17 @@ export default function FileUpload({ onLoad }: Props) {
         try {
           const data = JSON.parse(e.target?.result as string) as FloorPlanData;
           if (!data.contours || !Array.isArray(data.contours)) {
-            setError(t.errorInvalidFormat);
+            setErrorKey("errorInvalidFormat");
             return;
           }
           onLoad(data);
         } catch {
-          setError(t.errorParseFailed);
+          setErrorKey("errorParseFailed");
         }
       };
       reader.readAsText(file);
     },
-    [onLoad, t]
+    [onLoad]
   );
 
   const onDrop = useCallback(
@@ -49,10 +50,13 @@ export default function FileUpload({ onLoad }: Props) {
     [processFile]
   );
 
-  const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) processFile(file);
-  };
+  const onInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) processFile(file);
+    },
+    [processFile]
+  );
 
   return (
     <div
@@ -86,8 +90,8 @@ export default function FileUpload({ onLoad }: Props) {
         </div>
         <p className="text-xs text-slate-400">{t.dropzoneFormat}</p>
       </div>
-      {error && (
-        <p className="mt-4 text-sm text-red-600 font-medium">{error}</p>
+      {errorKey && (
+        <p className="mt-4 text-sm text-red-600 font-medium">{t[errorKey]}</p>
       )}
     </div>
   );
